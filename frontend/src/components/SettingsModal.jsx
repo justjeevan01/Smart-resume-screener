@@ -69,10 +69,10 @@ export default function SettingsModal({
             <label className="block text-xs font-semibold text-slate-300 mb-2">
               Active LLM Provider
             </label>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               {[
                 { id: 'builtin', name: 'Built-in Engine', desc: 'Zero-config high-precision' },
-                { id: 'gemini', name: 'Google Gemini', desc: 'gemini-2.5-flash' },
+                { id: 'gemini', name: 'Google Gemini', desc: 'gemini-3.6-flash' },
                 { id: 'openai', name: 'OpenAI', desc: 'gpt-4o-mini' }
               ].map((item) => (
                 <button
