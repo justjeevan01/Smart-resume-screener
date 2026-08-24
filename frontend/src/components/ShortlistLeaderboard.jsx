@@ -55,61 +55,94 @@ export default function ShortlistLeaderboard({
       ? belowThresholdList 
       : evaluatedCandidates;
 
-  // Export Native Excel Sheet (.xlsx)
-  const exportExcel = () => {
-    const data = evaluatedCandidates.map((c, idx) => ({
-      "Rank": idx + 1,
-      "Candidate Name": c.candidate_name,
-      "Email": c.email || "N/A",
-      "Phone": c.phone || "N/A",
-      "Fit Score (1-10)": c.score,
-      "Status": c.is_shortlisted ? "SHORTLISTED" : "BELOW THRESHOLD",
-      "Experience (Years)": c.experience_years,
-      "Experience Fit": (c.experience_fit || "meets").toUpperCase(),
-      "Matched Skills": (c.matched_skills || []).join(", "),
-      "Missing Skills": (c.missing_skills || []).join(", "),
-      "Key Strengths": (c.strengths || []).join(" | "),
-      "Gaps / Concerns": (c.concerns || []).join(" | "),
-      "AI Justification": c.justification
-    }));
-
-    const worksheet = XLSX.utils.json_to_sheet(data);
-    
-    // Auto-fit column widths
-    const columnWidths = [
-      { wch: 8 },  // Rank
-      { wch: 22 }, // Candidate Name
-      { wch: 26 }, // Email
-      { wch: 18 }, // Phone
-      { wch: 16 }, // Fit Score
-      { wch: 18 }, // Status
-      { wch: 18 }, // Experience
-      { wch: 16 }, // Experience Fit
-      { wch: 32 }, // Matched Skills
-      { wch: 28 }, // Missing Skills
-      { wch: 36 }, // Strengths
-      { wch: 30 }, // Concerns
-      { wch: 50 }, // AI Justification
-    ];
-    worksheet['!cols'] = columnWidths;
-
-    const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "Candidate Shortlist");
-    
-    // Write and trigger download
-    const fileName = `Shortlist_${(jd.title || 'Role').replace(/[^a-zA-Z0-9]/g, '_')}.xlsx`;
-    XLSX.writeFile(workbook, fileName);
+  // Helper to sanitize filenames for OS compatibility
+  const getCleanFileName = (ext) => {
+    const jobTitle = jd?.title ? jd.title.replace(/[^a-zA-Z0-9_-]/g, '_') : 'Shortlist';
+    const timestamp = new Date().toISOString().slice(0, 10);
+    return `Candidate_Shortlist_${jobTitle}_${timestamp}.${ext}`;
   };
 
-  // Export JSON Functionality
+  // Export Native Excel Sheet (.xlsx) with explicit Blob
+  const exportExcel = () => {
+    try {
+      const data = evaluatedCandidates.map((c, idx) => ({
+        "Rank": idx + 1,
+        "Candidate Name": c.candidate_name,
+        "Email": c.email || "N/A",
+        "Phone": c.phone || "N/A",
+        "Fit Score (1-10)": c.score,
+        "Status": c.is_shortlisted ? "SHORTLISTED" : "BELOW THRESHOLD",
+        "Experience (Years)": c.experience_years,
+        "Experience Fit": (c.experience_fit || "meets").toUpperCase(),
+        "Matched Skills": (c.matched_skills || []).join(", "),
+        "Missing Skills": (c.missing_skills || []).join(", "),
+        "Key Strengths": (c.strengths || []).join(" | "),
+        "Gaps / Concerns": (c.concerns || []).join(" | "),
+        "AI Justification": c.justification
+      }));
+
+      const worksheet = XLSX.utils.json_to_sheet(data);
+      
+      // Auto-fit column widths
+      const columnWidths = [
+        { wch: 8 },  // Rank
+        { wch: 24 }, // Candidate Name
+        { wch: 28 }, // Email
+        { wch: 18 }, // Phone
+        { wch: 16 }, // Fit Score
+        { wch: 18 }, // Status
+        { wch: 18 }, // Experience
+        { wch: 16 }, // Experience Fit
+        { wch: 32 }, // Matched Skills
+        { wch: 28 }, // Missing Skills
+        { wch: 36 }, // Strengths
+        { wch: 30 }, // Concerns
+        { wch: 55 }, // AI Justification
+      ];
+      worksheet['!cols'] = columnWidths;
+
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, "Candidate Shortlist");
+      
+      // Generate XLSX array buffer and blob with explicit MIME
+      const excelBuffer = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+      const blob = new Blob([excelBuffer], { 
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8' 
+      });
+
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = getCleanFileName('xlsx');
+      document.body.appendChild(link);
+      link.click();
+      setTimeout(() => {
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(url);
+      }, 100);
+    } catch (err) {
+      console.error("Failed to export Excel:", err);
+    }
+  };
+
+  // Export JSON Functionality with explicit Blob
   const exportJSON = () => {
-    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(shortlistData, null, 2));
-    const downloadAnchor = document.createElement('a');
-    downloadAnchor.setAttribute("href", dataStr);
-    downloadAnchor.setAttribute("download", `shortlist_${jd.title.toLowerCase().replace(/\s+/g, '_')}.json`);
-    document.body.appendChild(downloadAnchor);
-    downloadAnchor.click();
-    downloadAnchor.remove();
+    try {
+      const jsonStr = JSON.stringify(shortlistData, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = getCleanFileName('json');
+      document.body.appendChild(link);
+      link.click();
+      setTimeout(() => {
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(url);
+      }, 100);
+    } catch (err) {
+      console.error("Failed to export JSON:", err);
+    }
   };
 
   return (
