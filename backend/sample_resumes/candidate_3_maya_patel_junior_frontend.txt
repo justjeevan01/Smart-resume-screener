@@ -1,0 +1,19 @@
+Maya Patel
+Email: maya.patel@creativeweb.dev | Phone: +1 (555) 304-9912 | Austin, TX
+
+OBJECTIVE
+Motivated Junior Frontend Developer with 1.5 years experience in JavaScript, React.js, and CSS styling. Seeking to expand full-stack skill set.
+
+TECHNICAL SKILLS
+- Frontend: JavaScript, React.js, HTML5, CSS3, TailwindCSS, Figma
+- Tools: Git, VS Code, npm
+- Minor backend exposure: Basic Python scripts, SQLite
+
+EXPERIENCE
+Junior Web Developer | PixelCraft Media | 2023 – Present
+- Built landing pages and UI components using React.js and TailwindCSS.
+- Collaborated with UI/UX designers to translate Figma mockups into pixel-perfect pages.
+
+EDUCATION
+Bachelor of Arts in Interactive Media & Web Design
+University of Texas at Austin | 2019 – 2023

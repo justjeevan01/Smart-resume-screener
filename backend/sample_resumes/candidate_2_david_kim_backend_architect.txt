@@ -1,0 +1,23 @@
+David Kim
+Email: david.kim@cloudcore.tech | Phone: +1 (555) 819-2033 | Seattle, WA
+
+SUMMARY
+Principal Backend & Distributed Systems Engineer with 8+ years specializing in Python, Go, PostgreSQL, Kafka, and Kubernetes infrastructure on AWS. Strong expertise in building microservices and event-driven architectures.
+
+TECHNICAL EXPERTISE
+- Backend: Python (FastAPI, Flask, Celery), Go (Golang), C++, REST API, gRPC
+- Data & Storage: PostgreSQL, Redis, Elasticsearch, Apache Kafka
+- Infrastructure: Docker, Kubernetes, AWS, Terraform, Linux, Helm
+- Light exposure to Frontend (HTML, basic JavaScript)
+
+WORK EXPERIENCE
+Staff Backend Engineer | HyperScale Data | 2020 – Present
+- Designed real-time event pipeline processing 100M+ events/day using Python, Kafka, and PostgreSQL.
+- Reduced infrastructure cloud spend by 28% through Docker container optimization on Kubernetes.
+
+Senior Backend Developer | Apex Cloud Solutions | 2016 – 2020
+- Built RESTful and gRPC services in Python and Go with PostgreSQL.
+
+EDUCATION
+Master of Science (M.S.) in Software Engineering
+Carnegie Mellon University | 2014 – 2016
